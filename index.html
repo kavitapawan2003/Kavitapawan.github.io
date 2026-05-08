@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dr. Kavita Arora | Associate Professor & Researcher</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 950: '#040d1e', 900: '#071030', 800: '#0d1d4a', 700: '#122463', 600: '#1a3080' },
+            gold: { 300: '#f5d98a', 400: '#e8c04a', 500: '#d4a017', 600: '#b8861a' },
+            cream: '#f8f4ec',
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'serif'],
+            body: ['DM Sans', 'sans-serif'],
+            mono: ['DM Mono', 'monospace'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    * { scroll-behavior: smooth; }
+    body { background-color: #040d1e; color: #f8f4ec; font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+
+    /* ---------- NAV ---------- */
+    nav { backdrop-filter: blur(16px); background: rgba(4,13,30,0.85); border-bottom: 1px solid rgba(212,160,23,0.2); }
+    .nav-link { color: #c9c2b4; transition: color 0.2s; font-size: 0.85rem; letter-spacing: 0.07em; text-transform: uppercase; }
+    .nav-link:hover { color: #e8c04a; }
+
+    /* ---------- HERO ---------- */
+    #hero { background: linear-gradient(135deg, #040d1e 0%, #0d1d4a 50%, #040d1e 100%); min-height: 100vh; position: relative; overflow: hidden; }
+    #hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(212,160,23,0.08) 0%, transparent 70%); pointer-events: none; }
+    .grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(212,160,23,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(212,160,23,0.04) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; }
+    .gold-line { display: block; width: 80px; height: 3px; background: linear-gradient(90deg, #d4a017, #f5d98a); border-radius: 2px; }
+    #typed-text::after { content: '|'; color: #d4a017; animation: blink 0.75s step-end infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    /* ---------- SECTION ---------- */
+    .section-label { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: #d4a017; }
+    .section-title { font-family: 'Playfair Display', serif; font-weight: 700; line-height: 1.2; }
+    .divider { width: 48px; height: 2px; background: linear-gradient(90deg,#d4a017,#f5d98a); border-radius: 2px; }
+
+    /* ---------- CARDS ---------- */
+    .card { background: rgba(13,29,74,0.5); border: 1px solid rgba(212,160,23,0.15); border-radius: 12px; transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s; }
+    .card:hover { border-color: rgba(212,160,23,0.45); transform: translateY(-4px); box-shadow: 0 20px 48px rgba(212,160,23,0.08); }
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em; background: rgba(212,160,23,0.12); color: #f5d98a; border: 1px solid rgba(212,160,23,0.3); }
+
+    /* ---------- TIMELINE ---------- */
+    .timeline-dot { width: 14px; height: 14px; border-radius: 50%; background: #d4a017; border: 3px solid #040d1e; box-shadow: 0 0 0 2px #d4a017; flex-shrink: 0; }
+    .timeline-line { width: 2px; background: rgba(212,160,23,0.25); margin: 0 auto; }
+
+    /* ---------- SKILLS ---------- */
+    .skill-bar-bg { background: rgba(212,160,23,0.12); border-radius: 999px; height: 6px; overflow: hidden; }
+    .skill-bar { background: linear-gradient(90deg,#d4a017,#f5d98a); height: 100%; border-radius: 999px; transition: width 1.2s cubic-bezier(0.4,0,0.2,1); width: 0; }
+
+    /* ---------- PUBLICATION ---------- */
+    .pub-item { border-left: 2px solid rgba(212,160,23,0.25); padding-left: 16px; transition: border-color 0.2s; }
+    .pub-item:hover { border-color: #d4a017; }
+
+    /* ---------- AWARD ---------- */
+    .award-card { background: linear-gradient(135deg, rgba(13,29,74,0.6), rgba(18,36,99,0.4)); border: 1px solid rgba(212,160,23,0.2); border-radius: 10px; }
+
+    /* ---------- FOOTER ---------- */
+    footer { background: #020b18; border-top: 1px solid rgba(212,160,23,0.15); }
+
+    /* ---------- MOBILE MENU ---------- */
+    #mobile-menu { background: rgba(4,13,30,0.97); backdrop-filter: blur(20px); }
+
+    /* ---------- SCROLL REVEAL ---------- */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* -------- FLOATING PARTICLES -------- */
+    .particle { position: absolute; border-radius: 50%; pointer-events: none; animation: float linear infinite; }
+    @keyframes float { 0%{transform:translateY(0) rotate(0deg);opacity:0.5} 50%{opacity:1} 100%{transform:translateY(-100vh) rotate(720deg);opacity:0} }
+
+    /* Active nav link */
+    .nav-link.active { color: #e8c04a; }
+  </style>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 h-16 flex items-center justify-between">
+    <a href="#hero" class="font-display text-gold-400 font-bold text-lg tracking-wide">Dr. Kavita Arora</a>
+    <!-- Desktop -->
+    <ul class="hidden lg:flex gap-8">
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#experience" class="nav-link">Experience</a></li>
+      <li><a href="#research" class="nav-link">Research</a></li>
+      <li><a href="#publications" class="nav-link">Publications</a></li>
+      <li><a href="#awards" class="nav-link">Awards</a></li>
+      <li><a href="#education" class="nav-link">Education</a></li>
+    </ul>
+    <!-- Mobile hamburger -->
+    <button id="menu-btn" class="lg:hidden flex flex-col gap-1.5 p-2 focus:outline-none" aria-label="Toggle menu">
+      <span class="block w-6 h-0.5 bg-gold-400 transition-all duration-300" id="bar1"></span>
+      <span class="block w-6 h-0.5 bg-gold-400 transition-all duration-300" id="bar2"></span>
+      <span class="block w-4 h-0.5 bg-gold-400 transition-all duration-300 ml-auto" id="bar3"></span>
+    </button>
+  </div>
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="lg:hidden hidden absolute top-16 left-0 right-0 px-5 py-6 flex flex-col gap-5 border-t border-gold-500/20">
+    <a href="#about" class="nav-link text-lg py-1 mobile-nav-link">About</a>
+    <a href="#experience" class="nav-link text-lg py-1 mobile-nav-link">Experience</a>
+    <a href="#research" class="nav-link text-lg py-1 mobile-nav-link">Research</a>
+    <a href="#publications" class="nav-link text-lg py-1 mobile-nav-link">Publications</a>
+    <a href="#awards" class="nav-link text-lg py-1 mobile-nav-link">Awards</a>
+    <a href="#education" class="nav-link text-lg py-1 mobile-nav-link">Education</a>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section id="hero" class="flex items-center relative pt-16">
+  <div class="grid-bg"></div>
+  <!-- Particles -->
+  <div id="particles" class="absolute inset-0 pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-24 lg:py-0 lg:h-screen flex flex-col justify-center">
+    <div class="max-w-3xl">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="section-label">Associate Professor · Computer Applications</span>
+      </div>
+      <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-black text-cream mb-3 leading-tight">
+        Dr. Kavita<br/><span class="text-gold-400">Arora</span>
+      </h1>
+      <span class="gold-line mb-8"></span>
+      <div class="text-cream/70 text-lg lg:text-xl font-light mb-10 min-h-[2em]">
+        <span id="typed-text"></span>
+      </div>
+      <div class="flex flex-wrap gap-3 mb-12">
+        <span class="badge">Ph.D. Computer Science</span>
+        <span class="badge">24+ Years Experience</span>
+        <span class="badge">50+ Publications</span>
+        <span class="badge">10+ Patents</span>
+        <span class="badge">Scopus Indexed Author</span>
+      </div>
+      <div class="flex flex-wrap gap-4">
+        <a href="https://www.linkedin.com/in/dr-kavita-arora-78857732/" target="_blank"
+           class="flex items-center gap-2 px-6 py-3 rounded-lg bg-gold-500 text-navy-950 font-semibold text-sm hover:bg-gold-400 transition-colors duration-200">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+        <a href="mailto:kavitapawan2003@gmail.com"
+           class="flex items-center gap-2 px-6 py-3 rounded-lg border border-gold-500/40 text-gold-400 font-semibold text-sm hover:bg-gold-500/10 transition-colors duration-200">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          Get in Touch
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50 hidden lg:flex">
+    <span class="font-mono text-xs text-cream/50 tracking-widest uppercase">Scroll</span>
+    <div class="w-px h-10 bg-gradient-to-b from-gold-400 to-transparent animate-bounce"></div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about" class="py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div class="reveal">
+        <p class="section-label mb-3">Who I Am</p>
+        <h2 class="section-title text-4xl lg:text-5xl text-cream mb-4">Academic Profile</h2>
+        <div class="divider mb-8"></div>
+        <p class="text-cream/70 leading-relaxed mb-5">
+          An accomplished higher education and academic professional with over <strong class="text-gold-400">24 years</strong> of rich and diverse experience in teaching, research, academic administration, and skill development initiatives.
+        </p>
+        <p class="text-cream/70 leading-relaxed mb-5">
+          Currently serving as <strong class="text-cream">Associate Professor, School of Computer Applications</strong> at Manav Rachna International Institute of Research and Studies, Faridabad — contributing to academic rigor, scholarly engagement, and advanced research outcomes.
+        </p>
+        <p class="text-cream/70 leading-relaxed">
+          Recognized for a forward-looking approach that bridges academic innovation while fostering environments that inspire inquiry, collaboration, and lifelong learning.
+        </p>
+      </div>
+      <div class="reveal grid grid-cols-2 gap-5">
+        <div class="card p-6 col-span-2 sm:col-span-1">
+          <div class="text-4xl font-display font-black text-gold-400 mb-1">24+</div>
+          <div class="text-cream/60 text-sm">Years of Teaching &amp; Research</div>
+        </div>
+        <div class="card p-6 col-span-2 sm:col-span-1">
+          <div class="text-4xl font-display font-black text-gold-400 mb-1">50+</div>
+          <div class="text-cream/60 text-sm">Research Papers Published</div>
+        </div>
+        <div class="card p-6">
+          <div class="text-4xl font-display font-black text-gold-400 mb-1">10+</div>
+          <div class="text-cream/60 text-sm">Patents Published / Granted</div>
+        </div>
+        <div class="card p-6">
+          <div class="text-4xl font-display font-black text-gold-400 mb-1">6+</div>
+          <div class="text-cream/60 text-sm">Books &amp; Chapters (Scopus)</div>
+        </div>
+        <div class="card p-6">
+          <div class="text-4xl font-display font-black text-gold-400 mb-1">4</div>
+          <div class="text-cream/60 text-sm">Awards &amp; Recognitions</div>
+        </div>
+        <div class="card p-6">
+          <div class="text-4xl font-display font-black text-gold-400 mb-1">10+</div>
+          <div class="text-cream/60 text-sm">Keynotes &amp; Expert Sessions</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="mt-20 reveal">
+      <p class="section-label mb-3">Expertise</p>
+      <h3 class="section-title text-3xl text-cream mb-8">Core Competencies</h3>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-16 gap-y-7">
+        <div class="skill-item">
+          <div class="flex justify-between mb-2"><span class="text-cream/80 text-sm">Machine Learning &amp; AI</span><span class="text-gold-400 text-sm font-mono">95%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar" data-width="95"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="flex justify-between mb-2"><span class="text-cream/80 text-sm">IoT &amp; Wireless Networks</span><span class="text-gold-400 text-sm font-mono">92%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar" data-width="92"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="flex justify-between mb-2"><span class="text-cream/80 text-sm">Data Science &amp; Analytics</span><span class="text-gold-400 text-sm font-mono">90%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar" data-width="90"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="flex justify-between mb-2"><span class="text-cream/80 text-sm">Curriculum Design</span><span class="text-gold-400 text-sm font-mono">97%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar" data-width="97"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="flex justify-between mb-2"><span class="text-cream/80 text-sm">Research Supervision</span><span class="text-gold-400 text-sm font-mono">93%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar" data-width="93"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="flex justify-between mb-2"><span class="text-cream/80 text-sm">Cloud Computing (AWS)</span><span class="text-gold-400 text-sm font-mono">85%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar" data-width="85"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXPERIENCE ===================== -->
+<section id="experience" class="py-20 lg:py-28" style="background: linear-gradient(180deg, rgba(13,29,74,0.25) 0%, transparent 100%);">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="text-center mb-16 reveal">
+      <p class="section-label mb-3">Career Journey</p>
+      <h2 class="section-title text-4xl lg:text-5xl text-cream mb-4">Work Experience</h2>
+      <div class="divider mx-auto"></div>
+    </div>
+
+    <div class="max-w-3xl mx-auto space-y-0">
+      <!-- Item 1 -->
+      <div class="reveal flex gap-5 pb-10">
+        <div class="flex flex-col items-center">
+          <div class="timeline-dot mt-1.5"></div>
+          <div class="timeline-line flex-1 mt-2"></div>
+        </div>
+        <div class="card p-6 flex-1 mb-2">
+          <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
+            <div>
+              <h3 class="font-display text-xl text-cream font-semibold">Associate Professor</h3>
+              <p class="text-gold-400 text-sm mt-0.5">School of Computer Applications · MRIIRS, Faridabad</p>
+            </div>
+            <span class="badge whitespace-nowrap">Dec 2022 – Present</span>
+          </div>
+          <ul class="text-cream/65 text-sm space-y-1.5 leading-relaxed">
+            <li>· Member of Board of Studies (BOS) and Departmental IQAC Coordinator</li>
+            <li>· NAAC Criteria-6 internal team member; Programme Leader for UG batches</li>
+            <li>· Supervising research scholars, UG and PG students</li>
+            <li>· Technical Club Coordinator &amp; video-based teaching for Distance Education</li>
+            <li>· Sessions under PMKVY skill development programme</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Item 2 -->
+      <div class="reveal flex gap-5 pb-10">
+        <div class="flex flex-col items-center">
+          <div class="timeline-dot mt-1.5"></div>
+          <div class="timeline-line flex-1 mt-2"></div>
+        </div>
+        <div class="card p-6 flex-1 mb-2">
+          <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
+            <div>
+              <h3 class="font-display text-xl text-cream font-semibold">Assistant Professor</h3>
+              <p class="text-gold-400 text-sm mt-0.5">School of Computer Applications · MRIIRS, Faridabad</p>
+            </div>
+            <span class="badge whitespace-nowrap">2007 – Dec 2022</span>
+          </div>
+          <ul class="text-cream/65 text-sm space-y-1.5 leading-relaxed">
+            <li>· Mentored national &amp; international students for career development</li>
+            <li>· Designed syllabi, curricula, and assessment materials</li>
+            <li>· Organized guest lectures, workshops, and cultural programmes</li>
+            <li>· Conducted classroom practicals for Total Personality Development</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Item 3 -->
+      <div class="reveal flex gap-5 pb-10">
+        <div class="flex flex-col items-center">
+          <div class="timeline-dot mt-1.5"></div>
+          <div class="timeline-line flex-1 mt-2"></div>
+        </div>
+        <div class="card p-6 flex-1 mb-2">
+          <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
+            <div>
+              <h3 class="font-display text-xl text-cream font-semibold">Lecturer – Faculty of Computer Applications</h3>
+              <p class="text-gold-400 text-sm mt-0.5">Manav Rachna Educational Institutions, Faridabad</p>
+            </div>
+            <span class="badge whitespace-nowrap">2001 – 2007</span>
+          </div>
+          <ul class="text-cream/65 text-sm space-y-1.5 leading-relaxed">
+            <li>· Prepared question banks, assignments &amp; university exam papers</li>
+            <li>· Developed study materials and e-learning content</li>
+            <li>· Created MCQs and caselets for diverse courses</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Item 4 -->
+      <div class="reveal flex gap-5">
+        <div class="flex flex-col items-center">
+          <div class="timeline-dot mt-1.5"></div>
+        </div>
+        <div class="card p-6 flex-1">
+          <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
+            <div>
+              <h3 class="font-display text-xl text-cream font-semibold">Earlier Associations</h3>
+              <p class="text-gold-400 text-sm mt-0.5">Multiple Institutions · Faridabad &amp; Rohtak</p>
+            </div>
+            <span class="badge whitespace-nowrap">2001 – 2007</span>
+          </div>
+          <p class="text-cream/65 text-sm leading-relaxed">MRIS Faridabad · Modern Vidya Niketan · Model School Rohtak · CCVS Computer Center · TSPL Computer Center</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RESEARCH ===================== -->
+<section id="research" class="py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="text-center mb-16 reveal">
+      <p class="section-label mb-3">Innovation &amp; Discovery</p>
+      <h2 class="section-title text-4xl lg:text-5xl text-cream mb-4">Research Highlights</h2>
+      <div class="divider mx-auto"></div>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+      <div class="card p-6 reveal">
+        <div class="text-3xl mb-4">🤖</div>
+        <h3 class="font-display text-lg text-cream font-semibold mb-2">Machine Learning &amp; AI</h3>
+        <p class="text-cream/60 text-sm leading-relaxed">Chronic Kidney Disease detection using regression, credit card fraud detection, sonar classification, phishing email detection with NLP.</p>
+      </div>
+      <div class="card p-6 reveal">
+        <div class="text-3xl mb-4">📡</div>
+        <h3 class="font-display text-lg text-cream font-semibold mb-2">Mobile Ad-hoc Networks</h3>
+        <p class="text-cream/60 text-sm leading-relaxed">PhD research on E-AODV routing protocol — improving QoS for real-time traffic in MANETs; black hole attack analysis.</p>
+      </div>
+      <div class="card p-6 reveal">
+        <div class="text-3xl mb-4">🌐</div>
+        <h3 class="font-display text-lg text-cream font-semibold mb-2">IoT &amp; Smart Systems</h3>
+        <p class="text-cream/60 text-sm leading-relaxed">Smart drip irrigation, vermi-compost maker, waste management, wearable biometric health monitoring, environmental pollution detection.</p>
+      </div>
+      <div class="card p-6 reveal">
+        <div class="text-3xl mb-4">☁️</div>
+        <h3 class="font-display text-lg text-cream font-semibold mb-2">Cloud &amp; Security</h3>
+        <p class="text-cream/60 text-sm leading-relaxed">PHR sharing using entropy-based signature cryptosystem, cloud computing in healthcare, big data fabric architecture for enterprises.</p>
+      </div>
+      <div class="card p-6 reveal">
+        <div class="text-3xl mb-4">🌿</div>
+        <h3 class="font-display text-lg text-cream font-semibold mb-2">Image Processing &amp; Vision</h3>
+        <p class="text-cream/60 text-sm leading-relaxed">Zone labelling to prevent deforestation, image restoration &amp; noise reduction, image captioning with deep learning frameworks.</p>
+      </div>
+      <div class="card p-6 reveal">
+        <div class="text-3xl mb-4">🔬</div>
+        <h3 class="font-display text-lg text-cream font-semibold mb-2">Active Projects</h3>
+        <p class="text-cream/60 text-sm leading-relaxed">Co-PI on Deforestation Prevention via Image Classification; PI on Wearable IoT-Based Health Monitoring Device (RDC, MRIIRS 2025).</p>
+      </div>
+    </div>
+
+    <!-- Patents -->
+    <div class="reveal">
+      <h3 class="font-display text-2xl text-cream mb-6">Patents Published / Granted</h3>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="flex gap-3 items-start p-4 card">
+          <span class="text-gold-400 mt-0.5 text-lg">⚙</span>
+          <span class="text-cream/70 text-sm">Real-Time Railway Coach Management System using IoT</span>
+        </div>
+        <div class="flex gap-3 items-start p-4 card">
+          <span class="text-gold-400 mt-0.5 text-lg">⚙</span>
+          <span class="text-cream/70 text-sm">Multi-user Traveler System using Smart Card India</span>
+        </div>
+        <div class="flex gap-3 items-start p-4 card">
+          <span class="text-gold-400 mt-0.5 text-lg">⚙</span>
+          <span class="text-cream/70 text-sm">Intelligent Automated Security Conveyer Tunnel for Medicinal Duplication Detection</span>
+        </div>
+        <div class="flex gap-3 items-start p-4 card">
+          <span class="text-gold-400 mt-0.5 text-lg">⚙</span>
+          <span class="text-cream/70 text-sm">IoT-Based Smart Drip Irrigation and Pest Control Management System</span>
+        </div>
+        <div class="flex gap-3 items-start p-4 card">
+          <span class="text-gold-400 mt-0.5 text-lg">⚙</span>
+          <span class="text-cream/70 text-sm">AI-Based Device for Monitoring Student Anxiety</span>
+        </div>
+        <div class="flex gap-3 items-start p-4 card">
+          <span class="text-gold-400 mt-0.5 text-lg">⚙</span>
+          <span class="text-cream/70 text-sm">Wearable Biometric Sensor-Based Device for Predictive Health Analytics</span>
+        </div>
+        <div class="flex gap-3 items-start p-4 card">
+          <span class="text-gold-400 mt-0.5 text-lg">⚙</span>
+          <span class="text-cream/70 text-sm">IoT-Assisted Environmental Pollution Detection &amp; Monitoring Device with ML-Based Predictive Analytics</span>
+        </div>
+        <div class="flex gap-3 items-start p-4 card">
+          <span class="text-gold-400 mt-0.5 text-lg">⚙</span>
+          <span class="text-cream/70 text-sm">IoT-Based Automatic Biological Vermi Compost Maker &amp; Digital Door Locker Set</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PUBLICATIONS ===================== -->
+<section id="publications" class="py-20 lg:py-28" style="background: linear-gradient(180deg, rgba(13,29,74,0.3) 0%, transparent 100%);">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="text-center mb-16 reveal">
+      <p class="section-label mb-3">Scholarly Work</p>
+      <h2 class="section-title text-4xl lg:text-5xl text-cream mb-4">Publications</h2>
+      <div class="divider mx-auto"></div>
+    </div>
+
+    <!-- Books -->
+    <div class="mb-14 reveal">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="badge text-sm px-4 py-1.5">Books</span>
+        <div class="flex-1 h-px bg-gold-500/20"></div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="card p-5">
+          <p class="text-cream font-medium text-sm leading-relaxed mb-2">"Wireless Communication"</p>
+          <p class="text-cream/55 text-xs">Arora, K., Sridevi. Charulatha Publications, Dec. 2023.</p>
+        </div>
+        <div class="card p-5">
+          <p class="text-cream font-medium text-sm leading-relaxed mb-2">"Data Analysis for Social Science and Engineering: A Friendly and Practical Approach"</p>
+          <p class="text-cream/55 text-xs">Arora, K., Pathak, S., Quraishi, S. SIPH Publications. ISBN: 9789361322440.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Selected Journal Papers -->
+    <div class="mb-14 reveal">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="badge text-sm px-4 py-1.5">Selected Journal &amp; Conference Papers (Scopus/WoS)</span>
+        <div class="flex-1 h-px bg-gold-500/20"></div>
+      </div>
+      <div class="space-y-5">
+        <div class="pub-item">
+          <p class="text-cream/85 text-sm leading-relaxed">K. Arora, P. Bhambhu, S. Kumar, <em class="text-gold-300">"A Hybrid Deep Learning Framework to Generate Language for Image Captioning"</em> — International Journal of Information Technology (Springer Nature), 2025.</p>
+        </div>
+        <div class="pub-item">
+          <p class="text-cream/85 text-sm leading-relaxed">K. Arora et al., <em class="text-gold-300">"Detecting Phishing Emails Using Natural Language Processing"</em> — ICPCT 2025, Scopus Indexed.</p>
+        </div>
+        <div class="pub-item">
+          <p class="text-cream/85 text-sm leading-relaxed">K. Arora et al., <em class="text-gold-300">"IoT-Based Waste Management Devices: A Comprehensive Analysis"</em> — ICNEWS 2024, Scopus Indexed.</p>
+        </div>
+        <div class="pub-item">
+          <p class="text-cream/85 text-sm leading-relaxed">K. Arora, N. Gupta, M. Batra, <em class="text-gold-300">"Wireless Wealth: Capitalizing on the 5G Technology Frontier"</em> — ICCPCT 2024, Scopus Indexed.</p>
+        </div>
+        <div class="pub-item">
+          <p class="text-cream/85 text-sm leading-relaxed">K. Arora, N. Gupta, S. Pathak, <em class="text-gold-300">"Sentiment Analysis on IMDb Movies Review using BERT"</em> — ICESC-2023, Scopus Indexed.</p>
+        </div>
+        <div class="pub-item">
+          <p class="text-cream/85 text-sm leading-relaxed">K. Arora, S. Pathak, N.T.D. Linh, <em class="text-gold-300">"Comparative Analysis of KNN, Naïve Bayes, and Logistic Regression for Credit Card Fraud Detection"</em> — Revista Ingeniería Solidaria, Vol.19 No.3, 2023. WoS ESCI (Q3).</p>
+        </div>
+        <div class="pub-item">
+          <p class="text-cream/85 text-sm leading-relaxed">K. Arora, Kavita, Vishal Jain, <em class="text-gold-300">"Impacts of Black Hole Attack on Mobile Ad-hoc Networks"</em> — IJFGCN Vol. 13, No. 4, 2020. Scopus Indexed.</p>
+        </div>
+        <div class="pub-item">
+          <p class="text-cream/85 text-sm leading-relaxed">K. Arora, A.K. Chaturvedi, <em class="text-gold-300">"Framework of E-AODV"</em> — IJCTA, Vol 9, No 21, 2016. Scopus Indexed.</p>
+        </div>
+      </div>
+      <p class="text-cream/40 text-xs mt-6 italic">* 50+ total publications including IEEE-sponsored conferences, Scopus &amp; WoS indexed journals.</p>
+    </div>
+
+    <!-- Book Chapters -->
+    <div class="reveal">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="badge text-sm px-4 py-1.5">Book Chapters (Scopus Indexed)</span>
+        <div class="flex-1 h-px bg-gold-500/20"></div>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="card p-4 text-sm text-cream/75 leading-relaxed">"Blockchain Internet of Things: Security and Privacy" — Apple Academic Press, 2019.</div>
+        <div class="card p-4 text-sm text-cream/75 leading-relaxed">"Artificial Intelligence" — CRC PRESS, ISBN 9781774912751, Jan 2023.</div>
+        <div class="card p-4 text-sm text-cream/75 leading-relaxed">"Efficient and Effective Techniques for Intensification of Renewable Energy (Wind)" — CRC PRESS, 2023.</div>
+        <div class="card p-4 text-sm text-cream/75 leading-relaxed">"Quantum Computing: A Paradigm Shift" — Quantum Machine Learning, De Gruyter, July 2024.</div>
+        <div class="card p-4 text-sm text-cream/75 leading-relaxed">"Cloud Computing in Healthcare: Risks and Security Measures" — AI and CyberSecurity in Healthcare, 2024.</div>
+        <div class="card p-4 text-sm text-cream/75 leading-relaxed">"Wearable Technology in Healthcare" — Innovations in Biomedical Engineering, March 2025.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AWARDS ===================== -->
+<section id="awards" class="py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="text-center mb-16 reveal">
+      <p class="section-label mb-3">Recognition</p>
+      <h2 class="section-title text-4xl lg:text-5xl text-cream mb-4">Awards &amp; Achievements</h2>
+      <div class="divider mx-auto"></div>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+      <div class="award-card p-6 text-center reveal">
+        <div class="text-4xl mb-4">🏆</div>
+        <h3 class="text-gold-400 font-display font-semibold mb-2 text-sm">Shiksha Gaurav Award</h3>
+        <p class="text-cream/55 text-xs">Brain O Vision · July 2024</p>
+      </div>
+      <div class="award-card p-6 text-center reveal">
+        <div class="text-4xl mb-4">🌏</div>
+        <h3 class="text-gold-400 font-display font-semibold mb-2 text-sm">International Academic Excellence Award</h3>
+        <p class="text-cream/55 text-xs">I2OR &amp; Western Sydney University · September 2023</p>
+      </div>
+      <div class="award-card p-6 text-center reveal">
+        <div class="text-4xl mb-4">👩‍🏫</div>
+        <h3 class="text-gold-400 font-display font-semibold mb-2 text-sm">Best Women Faculty Award</h3>
+        <p class="text-cream/55 text-xs">SIPH, Ministry of SME · June 2023</p>
+      </div>
+      <div class="award-card p-6 text-center reveal">
+        <div class="text-4xl mb-4">💡</div>
+        <h3 class="text-gold-400 font-display font-semibold mb-2 text-sm">Best Business Idea Award</h3>
+        <p class="text-cream/55 text-xs">Apeejay Dwarka Campus · March 2022</p>
+      </div>
+    </div>
+
+    <!-- Keynotes & Session Chairs -->
+    <div class="grid lg:grid-cols-2 gap-10">
+      <div class="reveal">
+        <h3 class="font-display text-2xl text-cream mb-6">Keynote &amp; Expert Sessions</h3>
+        <div class="space-y-4">
+          <div class="pub-item">
+            <p class="text-cream/80 text-sm">"Generative Artificial Intelligence: Future Perspective" — ICANTCI 2024, Chitkara University</p>
+          </div>
+          <div class="pub-item">
+            <p class="text-cream/80 text-sm">"Human Vs. Neural Networks" — ICADSS 2023, Chitkara University</p>
+          </div>
+          <div class="pub-item">
+            <p class="text-cream/80 text-sm">Keynote Speaker — IC3SE-2025, Amity University Noida</p>
+          </div>
+          <div class="pub-item">
+            <p class="text-cream/80 text-sm">Keynote Session — IC3I-2024, Amity University Noida</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <h3 class="font-display text-2xl text-cream mb-6">Session Chair Roles</h3>
+        <div class="space-y-4">
+          <div class="pub-item">
+            <p class="text-cream/80 text-sm">RBUCON Computing'25 — Ramdeobaba University, Nagpur (Feb 2025)</p>
+          </div>
+          <div class="pub-item">
+            <p class="text-cream/80 text-sm">ICANTCI 2025 — Chitkara University (May 2025)</p>
+          </div>
+          <div class="pub-item">
+            <p class="text-cream/80 text-sm">IC3SE-2025 — Amity University Noida (Mar 2025)</p>
+          </div>
+          <div class="pub-item">
+            <p class="text-cream/80 text-sm">IC3I-2024 — Amity University Noida (Sep 2024)</p>
+          </div>
+          <div class="pub-item">
+            <p class="text-cream/80 text-sm">ICANTCI 2024 — Chitkara University (Apr 2024)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EDUCATION ===================== -->
+<section id="education" class="py-20 lg:py-28" style="background: linear-gradient(180deg, rgba(13,29,74,0.3) 0%, transparent 100%);">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="text-center mb-16 reveal">
+      <p class="section-label mb-3">Academic Credentials</p>
+      <h2 class="section-title text-4xl lg:text-5xl text-cream mb-4">Education</h2>
+      <div class="divider mx-auto"></div>
+    </div>
+    <div class="max-w-2xl mx-auto space-y-6">
+      <div class="card p-6 reveal flex gap-5 items-start">
+        <div class="w-12 h-12 rounded-full bg-gold-500/15 flex items-center justify-center flex-shrink-0 text-gold-400 font-display font-bold text-sm">PhD</div>
+        <div>
+          <h3 class="font-display text-lg text-cream font-semibold">Ph.D. (Computer Science)</h3>
+          <p class="text-gold-400 text-sm">Jayoti Vidyapeeth Women's University, Jaipur · 2021</p>
+          <p class="text-cream/55 text-xs mt-2 italic">"Design and Implementation of Effective Ad-hoc On-Demand Distance Vector (E-AODV) Routing Protocol in Mobile Ad-hoc Networks"</p>
+        </div>
+      </div>
+      <div class="card p-6 reveal flex gap-5 items-start">
+        <div class="w-12 h-12 rounded-full bg-gold-500/15 flex items-center justify-center flex-shrink-0 text-gold-400 font-display font-bold text-xs">MPhil</div>
+        <div>
+          <h3 class="font-display text-lg text-cream font-semibold">M.Phil (Computer Science) — Distinction</h3>
+          <p class="text-gold-400 text-sm">Ch. Devi Lal University, Sirsa, Haryana · 2008–2009</p>
+        </div>
+      </div>
+      <div class="card p-6 reveal flex gap-5 items-start">
+        <div class="w-12 h-12 rounded-full bg-gold-500/15 flex items-center justify-center flex-shrink-0 text-gold-400 font-display font-bold text-xs">MCA</div>
+        <div>
+          <h3 class="font-display text-lg text-cream font-semibold">Master of Computer Applications</h3>
+          <p class="text-gold-400 text-sm">Maharshi Dayanand University, Rohtak · 2003–2004</p>
+        </div>
+      </div>
+      <div class="card p-6 reveal flex gap-5 items-start">
+        <div class="w-12 h-12 rounded-full bg-gold-500/15 flex items-center justify-center flex-shrink-0 text-gold-400 font-display font-bold text-xs">MSc</div>
+        <div>
+          <h3 class="font-display text-lg text-cream font-semibold">M.Sc. (Information Technology)</h3>
+          <p class="text-gold-400 text-sm">Maharshi Dayanand University, Rohtak · 2001–2003</p>
+        </div>
+      </div>
+      <div class="card p-6 reveal flex gap-5 items-start">
+        <div class="w-12 h-12 rounded-full bg-gold-500/15 flex items-center justify-center flex-shrink-0 text-gold-400 font-display font-bold text-xs">MCom</div>
+        <div>
+          <h3 class="font-display text-lg text-cream font-semibold">M.Com (Master of Commerce)</h3>
+          <p class="text-gold-400 text-sm">Maharshi Dayanand University, Rohtak · 1999–2001</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="py-10">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 text-center">
+    <p class="font-display text-gold-400 text-xl font-bold mb-2">Dr. Kavita Arora</p>
+    <p class="text-cream/40 text-sm mb-5">Associate Professor · Manav Rachna International Institute of Research and Studies, Faridabad</p>
+    <div class="flex justify-center gap-6 mb-8">
+      <a href="mailto:kavitapawan2003@gmail.com" class="text-cream/50 hover:text-gold-400 transition-colors text-sm">kavitapawan2003@gmail.com</a>
+      <span class="text-cream/20">|</span>
+      <a href="tel:+919810844101" class="text-cream/50 hover:text-gold-400 transition-colors text-sm">+91 9810844101</a>
+      <span class="text-cream/20">|</span>
+      <a href="https://www.linkedin.com/in/dr-kavita-arora-78857732/" target="_blank" class="text-cream/50 hover:text-gold-400 transition-colors text-sm">LinkedIn</a>
+    </div>
+    <div class="w-16 h-px bg-gold-500/30 mx-auto mb-5"></div>
+    <p class="text-cream/25 text-xs">© 2025 Dr. Kavita Arora · Faridabad, India</p>
+  </div>
+</footer>
+
+<!-- ===================== JS ===================== -->
+<script>
+  // ---- HAMBURGER MENU ----
+  const btn = document.getElementById('menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const bar1 = document.getElementById('bar1');
+  const bar2 = document.getElementById('bar2');
+  const bar3 = document.getElementById('bar3');
+  let menuOpen = false;
+
+  btn.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    menu.classList.toggle('hidden', !menuOpen);
+    if (menuOpen) {
+      bar1.style.cssText = 'transform: translateY(8px) rotate(45deg)';
+      bar2.style.cssText = 'opacity:0; transform: scaleX(0)';
+      bar3.style.cssText = 'transform: translateY(-8px) rotate(-45deg); width: 24px; margin-left:0';
+    } else {
+      bar1.style.cssText = '';
+      bar2.style.cssText = '';
+      bar3.style.cssText = '';
+    }
+  });
+
+  document.querySelectorAll('.mobile-nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      menuOpen = false;
+      menu.classList.add('hidden');
+      bar1.style.cssText = ''; bar2.style.cssText = ''; bar3.style.cssText = '';
+    });
+  });
+
+  // ---- TYPING ANIMATION ----
+  const phrases = [
+    'Associate Professor · Computer Applications',
+    'Ph.D. Researcher in MANETs & IoT',
+    'Keynote Speaker & Academic Leader',
+    'Author · 50+ Scopus Indexed Publications',
+    'Mentor · Innovator · Educator',
+  ];
+  let pIdx = 0, cIdx = 0, deleting = false;
+  const el = document.getElementById('typed-text');
+
+  function typeLoop() {
+    const current = phrases[pIdx];
+    if (!deleting) {
+      el.textContent = current.slice(0, ++cIdx);
+      if (cIdx === current.length) { deleting = true; setTimeout(typeLoop, 2200); return; }
+      setTimeout(typeLoop, 55);
+    } else {
+      el.textContent = current.slice(0, --cIdx);
+      if (cIdx === 0) { deleting = false; pIdx = (pIdx + 1) % phrases.length; setTimeout(typeLoop, 350); return; }
+      setTimeout(typeLoop, 28);
+    }
+  }
+  typeLoop();
+
+  // ---- FLOATING PARTICLES ----
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    const size = Math.random() * 4 + 2;
+    p.className = 'particle';
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      background: rgba(212,160,23,${Math.random()*0.3+0.1});
+      animation-duration:${Math.random()*15+10}s;
+      animation-delay:${Math.random()*10}s;
+    `;
+    container.appendChild(p);
+  }
+
+  // ---- SCROLL REVEAL ----
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ---- SKILL BARS ----
+  const skillObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.skill-bar').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+        skillObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.skill-item').forEach(el => skillObs.observe(el));
+
+  // ---- ACTIVE NAV ON SCROLL ----
+  const sections = ['hero','about','experience','research','publications','awards','education'];
+  const navLinks = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(id => {
+      const s = document.getElementById(id);
+      if (s && window.scrollY >= s.offsetTop - 100) current = id;
+    });
+    navLinks.forEach(l => {
+      l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+    });
+  }, { passive: true });
+</script>
+</body>
+</html>
